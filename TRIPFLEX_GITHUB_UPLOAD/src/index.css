@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-nav: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", Georgia, Cambria, "Times New Roman", serif;
+
+  --color-forest: #173D32;
+  --color-emerald: #287A5A;
+  --color-ivory: #F8F7F2;
+  --color-sage: #E7EEE7;
+  --color-sand: #E9DDC8;
+  --color-charcoal: #202824;
+  --color-coral: #E06D53;
+}
+
+.font-nav {
+  font-family: var(--font-nav);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8F7F2;
+    color: #202824;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.bg-ivory-dots {
+  background-color: #F8F7F2;
+  background-image: radial-gradient(rgba(23, 61, 50, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body.printing-ticket {
+    background: #FFFFFF !important;
+    overflow: visible !important;
+  }
+
+  body.printing-ticket * {
+    visibility: hidden !important;
+  }
+
+  body.printing-ticket .tripflex-print-target,
+  body.printing-ticket .tripflex-print-target * {
+    visibility: visible !important;
+  }
+
+  body.printing-ticket .tripflex-print-target {
+    position: fixed !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+
+  body.printing-ticket .no-print {
+    display: none !important;
+  }
+}
+

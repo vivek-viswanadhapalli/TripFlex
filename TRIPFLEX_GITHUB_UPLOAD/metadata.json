@@ -1,0 +1,6 @@
+{
+  "name": "TripFlex",
+  "description": "Every Journey, Connected. An integrated travel platform connecting destination discovery, flexible transportation, trip planning, group coordination and travel memories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
